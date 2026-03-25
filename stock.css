@@ -1,0 +1,350 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --primary-blue: #3b82f6;
+    --accent-green: #10b981;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+}
+
+.logo { font-size: 1.5rem; font-weight: 700; }
+.logo span { color: var(--primary-blue); }
+
+.nav-links { list-style: none; display: flex; gap: 30px; align-items: center; }
+.nav-links a { color: var(--text-main); text-decoration: none; font-weight: 600; }
+.btn-login { background: var(--primary-blue); padding: 8px 20px; border-radius: 6px; }
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 100px 10% 50px;
+}
+
+.hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+.hero h1 span { color: var(--primary-blue); }
+.hero p { color: var(--text-dim); font-size: 1.2rem; margin-bottom: 30px; }
+
+/* Search Bar */
+.search-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+input {
+    width: 350px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: white;
+    font-size: 1rem;
+}
+
+.search-btn {
+    padding: 15px 30px;
+    background: var(--primary-blue);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-btn:hover { background: #2563eb; transform: translateY(-2px); }
+
+/* Dashboard Card */
+.dashboard-preview { padding: 50px 10%; }
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.card-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.status { color: var(--accent-green); font-size: 0.8rem; text-transform: uppercase; font-weight: bold;}
+
+.price-info { text-align: right; }
+.current-price { display: block; font-size: 2rem; font-weight: 700; }
+.positive { color: var(--accent-green); font-weight: bold; }
+
+/* Chart Area */
+#chart-placeholder {
+    height: 300px;
+    background: #0f172a;
+    border: 2px dashed #334155;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+}
+
+.footer { text-align: center; padding: 40px; color: var(--text-dim); font-size: 0.9rem; }/* Add to style.css */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.loading {
+    animation: pulse 1s infinite;
+    color: var(--text-dim) !important;
+}
+
+/* Make the price look extra sharp */
+.current-price {
+    transition: all 0.3s ease;
+}/* Login Page Specifics */
+.login-page {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top right, #1e293b, #0f172a);
+    overflow: hidden;
+}
+
+.login-container {
+    position: relative;
+    z-index: 1;
+}
+
+.login-box {
+    width: 400px;
+    padding: 40px;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    font-size: 1.8rem;
+    margin-top: 15px;
+}
+
+.login-header p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    color: var(--text-dim);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 25px;
+    color: var(--text-dim);
+}
+
+.forgot-pass {
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+}
+
+/* The "Power" Glow effect */
+.bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}/* Carousel Container */
+.slideshow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Puts it behind everything */
+}
+
+/* Individual Slides */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: imageAnimation 18s linear infinite; /* 3 images x 6s each */
+}
+
+/* Stagger the start times so they rotate */
+.slide:nth-child(2) { animation-delay: 6s; }
+.slide:nth-child(3) { animation-delay: 6s; }
+
+/* The Fade Effect Logic */
+@keyframes imageAnimation {
+    0% { opacity: 0; animation-timing-function: ease-in; }
+    8% { opacity: 1; animation-timing-function: ease-out; }
+    33% { opacity: 1; }
+    41% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Dark Overlay (Ensures text is readable over bright images) */
+.slideshow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.75); /* Dark blue tint */
+}
+
+/* Update login-box for more "Glass" feel */
+.login-box {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+}
+/* Ensure the Navbar stays on top of the Slideshow */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: rgba(15, 23, 42, 0.4); /* Thinner background for the login page */
+    backdrop-filter: blur(10px);
+    position: fixed; /* Changed from sticky to fixed for the login layout */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100; /* High number to stay above the slideshow and login box */
+}
+
+/* Style for the "Create Access" link to make it stand out */
+.btn-signup {
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid var(--primary-blue);
+    padding: 8px 20px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn-signup:hover {
+    background: var(--primary-blue);
+    color: white;
+}
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    
+    padding: 15px 0;
+    margin: 20px 0; /* Adds space above and below the tracker */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    /* Remove 'position: fixed' and 'bottom: 0' */
+}
+
+.ticker {
+    display: flex;
+    white-space: nowrap;
+    animation: tickerMove 20s linear infinite;
+}
+
+.ticker-item {
+    padding: 0 40px;
+    font-weight: bold;
+    color: var(--primary-blue);
+}
+
+@keyframes tickerMove {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+/* Add this to your style.css */
+.tradingview-widget-container {
+    margin: 40px 0; /* Creates space in the middle of the page */
+    padding: 10px 0;
+    background: rgba(30, 41, 59, 0.3); /* Transparent dark blue */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px); /* Frosty glass effect */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
